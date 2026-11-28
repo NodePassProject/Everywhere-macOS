@@ -28,6 +28,7 @@ struct EverywhereApp: App {
             CommandGroup(before: .help) {
                 CommunityMenuItems()
                 Divider()
+                PrivacyPolicyMenuItem()
                 AcknowledgementsMenuItem()
             }
         }
@@ -56,7 +57,7 @@ struct EverywhereApp: App {
 
 private struct CommunityMenuItems: View {
     var body: some View {
-        Link(destination: URL(string: "https://core-tutorial.argsment.com")!) {
+        Link(destination: URL(string: "https://core-tutorial.everywhere-proxy.com")!) {
             Label("Core Tutorial", systemImage: "book")
         }
         Link(destination: URL(string: "https://t.me/everywhere_proxy")!) {
@@ -65,6 +66,24 @@ private struct CommunityMenuItems: View {
             } icon: {
                 Image("TelegramSymbol")
             }
+        }
+    }
+}
+
+private struct PrivacyPolicyMenuItem: View {
+    /// The policy page in the language the app is running in.
+    private var url: URL {
+        let locale = switch Bundle.main.preferredLocalizations.first {
+        case "zh-Hans": "/zh"
+        case "ru": "/ru"
+        default: ""
+        }
+        return URL(string: "https://core-tutorial.everywhere-proxy.com\(locale)/everywhere/privacy/")!
+    }
+
+    var body: some View {
+        Link(destination: url) {
+            Label("Privacy Policy", systemImage: "hand.raised")
         }
     }
 }
