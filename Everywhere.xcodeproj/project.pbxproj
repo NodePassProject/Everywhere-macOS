@@ -7,14 +7,24 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1898C4D3D174EC84B1EE63DD /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D5D4240F413D522FE98093E7 /* WidgetKit.framework */; };
+		5F40B48622730C793D22F86C /* EverywhereWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 76C78FFF23545454363AC8E4 /* EverywhereWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B93EA383549F0F75BC35BF80 /* EverywhereCore in Frameworks */ = {isa = PBXBuildFile; productRef = 34BEB8398CA45C4A20EC5AEC /* EverywhereCore */; };
 		CB106E9A2FEA8B35001F6D23 /* EverywhereNE.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CBF1F7BC2FB3163E00D91BE7 /* EverywhereNE.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		CB10762B2FEAA59F001F6D23 /* libresolv.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = BCB3DC7EF6593BF3DF279D76 /* libresolv.tbd */; };
 		CB1BEA6A2FB3404400CD736B /* CodeEditSourceEditor in Frameworks */ = {isa = PBXBuildFile; productRef = CB1BEA692FB3404400CD736B /* CodeEditSourceEditor */; };
 		CBF1F7BF2FB3163E00D91BE7 /* NetworkExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CBF1F7BE2FB3163E00D91BE7 /* NetworkExtension.framework */; };
+		F4181C05BC7F9B1A41730C33 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5247D5D7A5B01CF8FAD13678 /* SwiftUI.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		50926926F4211E2100BE3147 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CBF1F7A22FB3161C00D91BE7 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D58C2B9E6BB904EE6530B7D9;
+			remoteInfo = EverywhereWidget;
+		};
 		CB106E9B2FEA8B35001F6D23 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = CBF1F7A22FB3161C00D91BE7 /* Project object */;
@@ -32,6 +42,7 @@
 			dstSubfolderSpec = 13;
 			files = (
 				CB106E9A2FEA8B35001F6D23 /* EverywhereNE.appex in Embed Foundation Extensions */,
+				5F40B48622730C793D22F86C /* EverywhereWidget.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -39,13 +50,23 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		5247D5D7A5B01CF8FAD13678 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		76C78FFF23545454363AC8E4 /* EverywhereWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = EverywhereWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		BCB3DC7EF6593BF3DF279D76 /* libresolv.tbd */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libresolv.tbd; path = usr/lib/libresolv.tbd; sourceTree = SDKROOT; };
 		CBF1F7AA2FB3161D00D91BE7 /* Everywhere.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Everywhere.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CBF1F7BC2FB3163E00D91BE7 /* EverywhereNE.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = EverywhereNE.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		CBF1F7BE2FB3163E00D91BE7 /* NetworkExtension.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = NetworkExtension.framework; path = System/Library/Frameworks/NetworkExtension.framework; sourceTree = SDKROOT; };
+		D5D4240F413D522FE98093E7 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		BF8227960535E4D833EA284E /* Exceptions for "EverywhereWidget" folder in "EverywhereWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = D58C2B9E6BB904EE6530B7D9 /* EverywhereWidget */;
+		};
 		CBF1F7C82FB3163E00D91BE7 /* Exceptions for "EverywhereNE" folder in "EverywhereNE" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -63,9 +84,22 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		2ADC35FC40FB22E77922289C /* WidgetShared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WidgetShared;
+			sourceTree = "<group>";
+		};
 		3BAA08BE3B06CD87400B3937 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		85FDFC4F7A8700629E0C90B2 /* EverywhereWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				BF8227960535E4D833EA284E /* Exceptions for "EverywhereWidget" folder in "EverywhereWidget" target */,
+			);
+			path = EverywhereWidget;
 			sourceTree = "<group>";
 		};
 		CBF1F7AC2FB3161D00D91BE7 /* Everywhere */ = {
@@ -87,6 +121,15 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		23B38CBB0CFE2409DD518E15 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F4181C05BC7F9B1A41730C33 /* SwiftUI.framework in Frameworks */,
+				1898C4D3D174EC84B1EE63DD /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		CBF1F7A72FB3161C00D91BE7 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -114,6 +157,8 @@
 				3BAA08BE3B06CD87400B3937 /* Shared */,
 				CBF1F7AC2FB3161D00D91BE7 /* Everywhere */,
 				CBF1F7C02FB3163E00D91BE7 /* EverywhereNE */,
+				85FDFC4F7A8700629E0C90B2 /* EverywhereWidget */,
+				2ADC35FC40FB22E77922289C /* WidgetShared */,
 				CBF1F7BD2FB3163E00D91BE7 /* Frameworks */,
 				CBF1F7AB2FB3161D00D91BE7 /* Products */,
 			);
@@ -124,6 +169,7 @@
 			children = (
 				CBF1F7AA2FB3161D00D91BE7 /* Everywhere.app */,
 				CBF1F7BC2FB3163E00D91BE7 /* EverywhereNE.appex */,
+				76C78FFF23545454363AC8E4 /* EverywhereWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -133,6 +179,8 @@
 			children = (
 				CBF1F7BE2FB3163E00D91BE7 /* NetworkExtension.framework */,
 				BCB3DC7EF6593BF3DF279D76 /* libresolv.tbd */,
+				D5D4240F413D522FE98093E7 /* WidgetKit.framework */,
+				5247D5D7A5B01CF8FAD13678 /* SwiftUI.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -153,8 +201,10 @@
 			);
 			dependencies = (
 				CB106E9C2FEA8B35001F6D23 /* PBXTargetDependency */,
+				AF0543A772D8D62397E0A7AB /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
+				2ADC35FC40FB22E77922289C /* WidgetShared */,
 				3BAA08BE3B06CD87400B3937 /* Shared */,
 				CBF1F7AC2FB3161D00D91BE7 /* Everywhere */,
 			);
@@ -190,6 +240,30 @@
 			productReference = CBF1F7BC2FB3163E00D91BE7 /* EverywhereNE.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		D58C2B9E6BB904EE6530B7D9 /* EverywhereWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 35BB825B677795580643ED48 /* Build configuration list for PBXNativeTarget "EverywhereWidget" */;
+			buildPhases = (
+				D03F08E2923DAD33B033EAEF /* Sources */,
+				23B38CBB0CFE2409DD518E15 /* Frameworks */,
+				450DB87E568D8060BB647B24 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				2ADC35FC40FB22E77922289C /* WidgetShared */,
+				3BAA08BE3B06CD87400B3937 /* Shared */,
+				85FDFC4F7A8700629E0C90B2 /* EverywhereWidget */,
+			);
+			name = EverywhereWidget;
+			packageProductDependencies = (
+			);
+			productName = EverywhereWidget;
+			productReference = 76C78FFF23545454363AC8E4 /* EverywhereWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -198,13 +272,16 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2600;
-				LastUpgradeCheck = 2650;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					CBF1F7A92FB3161C00D91BE7 = {
 						CreatedOnToolsVersion = 26.0;
 					};
 					CBF1F7BB2FB3163E00D91BE7 = {
 						CreatedOnToolsVersion = 26.0;
+					};
+					D58C2B9E6BB904EE6530B7D9 = {
+						CreatedOnToolsVersion = 27.2;
 					};
 				};
 			};
@@ -214,6 +291,8 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
+				ru,
 			);
 			mainGroup = CBF1F7A12FB3161C00D91BE7;
 			minimizedProjectReferenceProxies = 1;
@@ -228,11 +307,19 @@
 			targets = (
 				CBF1F7A92FB3161C00D91BE7 /* Everywhere */,
 				CBF1F7BB2FB3163E00D91BE7 /* EverywhereNE */,
+				D58C2B9E6BB904EE6530B7D9 /* EverywhereWidget */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		450DB87E568D8060BB647B24 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		CBF1F7A82FB3161C00D91BE7 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -264,9 +351,21 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		D03F08E2923DAD33B033EAEF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		AF0543A772D8D62397E0A7AB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D58C2B9E6BB904EE6530B7D9 /* EverywhereWidget */;
+			targetProxy = 50926926F4211E2100BE3147 /* PBXContainerItemProxy */;
+		};
 		CB106E9C2FEA8B35001F6D23 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = CBF1F7BB2FB3163E00D91BE7 /* EverywhereNE */;
@@ -275,11 +374,78 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		8223858CE9192EF5430F6046 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = EverywhereWidget/EverywhereWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = C7AS5D38Q8;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = EverywhereWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Everywhere;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.argsment.Everywhere.Widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B3EF7400E41D8A32FC49BDB5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = EverywhereWidget/EverywhereWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = C7AS5D38Q8;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = EverywhereWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Everywhere;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.argsment.Everywhere.Widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 		CBF1F7B32FB3161E00D91BE7 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -309,6 +475,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 31;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = C7AS5D38Q8;
@@ -331,6 +498,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 2.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -346,6 +514,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -375,6 +544,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 31;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = C7AS5D38Q8;
@@ -391,6 +561,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 2.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -407,7 +578,6 @@
 				CODE_SIGN_ENTITLEMENTS = Everywhere/Everywhere.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 28;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = C7AS5D38Q8;
 				ENABLE_APP_SANDBOX = YES;
@@ -435,7 +605,6 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.argsment.Everywhere;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -456,7 +625,6 @@
 				CODE_SIGN_ENTITLEMENTS = Everywhere/Everywhere.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 28;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = C7AS5D38Q8;
 				ENABLE_APP_SANDBOX = YES;
@@ -484,7 +652,6 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.argsment.Everywhere;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -502,7 +669,6 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = EverywhereNE/EverywhereNE.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 28;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = C7AS5D38Q8;
 				ENABLE_APP_SANDBOX = YES;
@@ -519,7 +685,7 @@
 				ENABLE_RESOURCE_ACCESS_USB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = EverywhereNE/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = EverywhereNE;
+				INFOPLIST_KEY_CFBundleDisplayName = Everywhere;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -527,7 +693,6 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.argsment.Everywhere.EverywhereNE;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -545,7 +710,6 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = EverywhereNE/EverywhereNE.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 28;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = C7AS5D38Q8;
 				ENABLE_APP_SANDBOX = YES;
@@ -562,7 +726,7 @@
 				ENABLE_RESOURCE_ACCESS_USB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = EverywhereNE/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = EverywhereNE;
+				INFOPLIST_KEY_CFBundleDisplayName = Everywhere;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -570,7 +734,6 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.argsment.Everywhere.EverywhereNE;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -586,6 +749,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		35BB825B677795580643ED48 /* Build configuration list for PBXNativeTarget "EverywhereWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8223858CE9192EF5430F6046 /* Debug */,
+				B3EF7400E41D8A32FC49BDB5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		CBF1F7A52FB3161C00D91BE7 /* Build configuration list for PBXProject "Everywhere" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

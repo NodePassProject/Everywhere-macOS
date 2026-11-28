@@ -13,6 +13,7 @@ struct ContentView: View {
     @ObservedObject var tunnel = TunnelManager.shared
     @ObservedObject var store = ConfigurationStore.shared
     @ObservedObject var appState = AppState.shared
+    @Environment(\.openWindow) private var openWindow
     @State var activationBlocked = false
     @State var fileImporting = false
     @State var isDownloading = false
@@ -31,6 +32,7 @@ struct ContentView: View {
     
     var body: some View {
         rootViewWithToolbar
+            .onAppear { AppRouter.shared.attach(openWindow) }
             .fileImporter(
                 isPresented: $fileImporting,
                 allowedContentTypes: [.json, .yaml, .text, .data, .item],

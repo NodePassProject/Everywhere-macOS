@@ -93,7 +93,7 @@ extension ContentView {
         Task {
             defer { Task { @MainActor in isDownloading = false } }
             do {
-                let content = try await fetchConfig(from: url)
+                let content = try await ConfigurationStore.fetchConfig(from: url, core: core)
                 let name = extractRemarks(from: content, fallbackUrl: url)
                 store.create(name: name, type: core, content: content, sourceURL: url.absoluteString)
             } catch {
@@ -103,39 +103,17 @@ extension ContentView {
     }
     
     func updateSubscription(_ config: Configuration) {
-        guard let raw = config.sourceURL, let url = URL(string: raw) else { return }
+        guard config.sourceURL != nil else { return }
         let id = config.id
         updatingIDs.insert(id)
         Task {
             defer { updatingIDs.remove(id) }
             do {
-                let content = try await fetchConfig(from: url)
-                store.update(config, content: content)
+                try await store.refreshSubscription(config)
             } catch {
                 importErrorMessage = error.localizedDescription
             }
         }
-    }
-    
-    func fetchConfig(from url: URL) async throws -> String {
-        var request = URLRequest(url: url)
-        request.setValue("Everywhere/1.0 Clash/1.11.0", forHTTPHeaderField: "User-Agent")
-        let (data, response) = try await URLSession.shared.data(for: request)
-        if let http = response as? HTTPURLResponse, !(200...299).contains(http.statusCode) {
-            throw NSError(
-                domain: "EverywhereDownload",
-                code: http.statusCode,
-                userInfo: [NSLocalizedDescriptionKey: "Server returned HTTP \(http.statusCode)."]
-            )
-        }
-        guard let content = String(data: data, encoding: .utf8) else {
-            throw NSError(
-                domain: "EverywhereDownload",
-                code: -1,
-                userInfo: [NSLocalizedDescriptionKey: "Response is not valid UTF-8 text."]
-            )
-        }
-        return content
     }
     
     func extractRemarks(from content: String, fallbackUrl: URL) -> String {

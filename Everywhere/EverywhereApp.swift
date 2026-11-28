@@ -26,6 +26,8 @@ struct EverywhereApp: App {
         .windowStyle(.hiddenTitleBar)
         .commands {
             CommandGroup(before: .help) {
+                CommunityMenuItems()
+                Divider()
                 AcknowledgementsMenuItem()
             }
         }
@@ -48,6 +50,21 @@ struct EverywhereApp: App {
 
         Settings {
             SettingsView()
+        }
+    }
+}
+
+private struct CommunityMenuItems: View {
+    var body: some View {
+        Link(destination: URL(string: "https://core-tutorial.argsment.com")!) {
+            Label("Core Tutorial", systemImage: "book")
+        }
+        Link(destination: URL(string: "https://t.me/everywhere_proxy")!) {
+            Label {
+                Text("Join Telegram Group")
+            } icon: {
+                Image("TelegramSymbol")
+            }
         }
     }
 }

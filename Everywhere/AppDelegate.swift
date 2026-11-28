@@ -19,6 +19,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .receive(on: DispatchQueue.main)
             .sink { [weak self] in self?.refreshStatusItem() }
             .store(in: &cancellables)
+        NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)
+            .compactMap { $0.object as? NSWindow }
+            .filter { $0.styleMask.contains(.titled) }
+            .sink { [weak self] _ in self?.setHeadless(false) }
+            .store(in: &cancellables)
         refreshStatusItem()
     }
 
