@@ -119,7 +119,6 @@ struct ConnectionsView: View {
         }
         .searchable(text: $searchText)
         .toolbar {
-            DashboardToolbarSpacer()
             ToolbarItemGroup {
                 Button {
                     model.isPaused.toggle()

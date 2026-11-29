@@ -20,18 +20,7 @@ struct RulesView: View {
     private var core: CoreType { model.core }
 
     var body: some View {
-        VStack(spacing: 0) {
-            Picker("View", selection: $page) {
-                Text("Rules").tag(Page.rules)
-                Text("Providers").tag(Page.providers)
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .fixedSize()
-            .padding(12)
-
-            Divider()
-
+        Group {
             switch page {
             case .rules: rules
             case .providers: providers
@@ -40,7 +29,13 @@ struct RulesView: View {
         .navigationTitle("Rules")
         .searchable(text: $searchText)
         .toolbar {
-            DashboardToolbarSpacer()
+            ToolbarItem(placement: .principal) {
+                Picker("View", selection: $page) {
+                    Text("Rules").tag(Page.rules)
+                    Text("Providers").tag(Page.providers)
+                }
+                .pickerStyle(.segmented)
+            }
             ToolbarItem {
                 Button {
                     Task { await model.refresh() }

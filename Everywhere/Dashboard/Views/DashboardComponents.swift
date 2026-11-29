@@ -108,14 +108,6 @@ struct DashboardStatusBar<Content: View>: View {
     }
 }
 
-struct DashboardToolbarSpacer: ToolbarContent {
-    var body: some ToolbarContent {
-        if #available(macOS 26.0, *) {
-            ToolbarSpacer(.fixed)
-        }
-    }
-}
-
 // MARK: - Delay
 
 struct DelayLabel: View {

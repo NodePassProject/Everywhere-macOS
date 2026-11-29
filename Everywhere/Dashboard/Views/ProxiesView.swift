@@ -37,27 +37,22 @@ struct ProxiesView: View {
     private var core: CoreType { model.core }
 
     var body: some View {
-        ScrollView {
-            LazyVStack(spacing: 12) {
+        Group {
+            switch page {
+            case .proxies: groups
+            case .providers: providers
+            }
+        }
+        .navigationTitle("Proxies")
+        .searchable(text: $searchText)
+        .toolbar {
+            ToolbarItem(placement: .principal) {
                 Picker("View", selection: $page) {
                     Text("Proxies").tag(Page.proxies)
                     Text("Providers").tag(Page.providers)
                 }
                 .pickerStyle(.segmented)
-                .labelsHidden()
-                .fixedSize()
-
-                switch page {
-                case .proxies: groups
-                case .providers: providers
-                }
             }
-            .padding()
-        }
-        .navigationTitle("Proxies")
-        .searchable(text: $searchText)
-        .toolbar {
-            DashboardToolbarSpacer()
             ToolbarItemGroup {
                 Button {
                     Task { await model.refresh() }
@@ -147,31 +142,37 @@ struct ProxiesView: View {
     @ViewBuilder
     private var groups: some View {
         if !model.isLoaded {
-            if let error = model.loadError {
-                DashboardPlaceholder(systemImage: "exclamationmark.triangle", title: "Can't load proxies", message: error)
-            } else {
-                ProgressView()
-                    .controlSize(.small)
-                    .padding(.vertical, 40)
+            Group {
+                if let error = model.loadError {
+                    DashboardPlaceholder(systemImage: "exclamationmark.triangle", title: "Can't load proxies", message: error)
+                } else {
+                    ProgressView()
+                        .controlSize(.small)
+                }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
-            ForEach(visibleGroups) { group in
-                ProxyGroupCard(
-                    group: group,
-                    members: visibleMembers(of: group),
-                    model: model,
-                    isExpanded: model.expanded.contains(group.name) || !query.isEmpty
-                )
+            cards {
+                ForEach(visibleGroups) { group in
+                    ProxyGroupCard(
+                        group: group,
+                        members: visibleMembers(of: group),
+                        model: model,
+                        isExpanded: model.expanded.contains(group.name) || !query.isEmpty
+                    )
+                }
+                if core == .xray, !model.topology.groups.contains(where: { !$0.isSynthetic }) {
+                    Text("Define `routing.balancers` to switch nodes.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 4)
+                }
             }
-            if visibleGroups.isEmpty {
-                DashboardPlaceholder(systemImage: "magnifyingglass", title: "No matching proxies")
-            }
-            if core == .xray, !model.topology.groups.contains(where: { !$0.isSynthetic }) {
-                Text("Define `routing.balancers` to switch nodes.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 4)
+            .overlay {
+                if visibleGroups.isEmpty {
+                    DashboardPlaceholder(systemImage: "magnifyingglass", title: "No matching proxies")
+                }
             }
         }
     }
@@ -182,18 +183,29 @@ struct ProxiesView: View {
     private var providers: some View {
         if !DashboardFeature.proxyProviders.isAvailable(on: core) {
             FeatureUnavailableView(title: "Proxy Providers", systemImage: "shippingbox", core: core)
-                .frame(minHeight: 320)
         } else if model.providers.isEmpty {
             DashboardPlaceholder(systemImage: "shippingbox", title: "No proxy providers")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
-            ForEach(model.providers) { provider in
-                ProxyProviderCard(
-                    provider: provider,
-                    isBusy: model.busyProviders.contains(provider.name),
-                    onUpdate: { model.updateProvider(provider.name) },
-                    onHealthCheck: { model.healthCheckProvider(provider.name) }
-                )
+            cards {
+                ForEach(model.providers) { provider in
+                    ProxyProviderCard(
+                        provider: provider,
+                        isBusy: model.busyProviders.contains(provider.name),
+                        onUpdate: { model.updateProvider(provider.name) },
+                        onHealthCheck: { model.healthCheckProvider(provider.name) }
+                    )
+                }
             }
+        }
+    }
+
+    private func cards<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        ScrollView {
+            LazyVStack(spacing: 12) {
+                content()
+            }
+            .padding()
         }
     }
 }

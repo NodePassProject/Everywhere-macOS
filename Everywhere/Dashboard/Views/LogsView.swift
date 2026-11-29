@@ -48,7 +48,6 @@ struct LogsView: View {
         .navigationTitle("Logs")
         .searchable(text: $searchText)
         .toolbar {
-            DashboardToolbarSpacer()
             ToolbarItemGroup {
                 Button {
                     model.isPaused.toggle()
@@ -102,10 +101,17 @@ private struct LogRow: View {
             Text(verbatim: DashboardFormat.clock.string(from: entry.time))
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
-            Text(verbatim: entry.level.title.uppercased())
-                .font(.caption2.weight(.bold))
-                .foregroundStyle(DashboardColor.level(entry.level))
-                .frame(width: 60, alignment: .leading)
+            ZStack(alignment: .leading) {
+                ForEach(LogLevel.allCases) { level in
+                    Text(verbatim: level.title.uppercased()).hidden()
+                }
+                Text(verbatim: entry.level.title.uppercased())
+                    .foregroundStyle(DashboardColor.level(entry.level))
+            }
+            .font(.caption2.weight(.bold))
+            .lineLimit(1)
+            .fixedSize()
+            .frame(minWidth: 60, alignment: .leading)
             Text(verbatim: entry.text)
                 .font(.callout.monospaced())
                 .lineLimit(6)

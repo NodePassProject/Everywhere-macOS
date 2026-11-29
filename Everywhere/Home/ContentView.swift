@@ -31,7 +31,7 @@ struct ContentView: View {
     }
     
     var body: some View {
-        rootViewWithToolbar
+        rootView
             .onAppear { AppRouter.shared.attach(openWindow) }
             .fileImporter(
                 isPresented: $fileImporting,
@@ -101,15 +101,6 @@ struct ContentView: View {
     }
     
     @ViewBuilder
-    private var rootViewWithToolbar: some View {
-        rootView
-            .toolbar {
-                tunnelStatusItem
-                tunnelToggleItem
-            }
-    }
-    
-    @ViewBuilder
     private var rootView: some View {
         if #available(macOS 15.0, *) {
             mainContent.containerBackground(.regularMaterial, for: .window)
@@ -122,10 +113,18 @@ struct ContentView: View {
     private var mainContent: some View {
         if showsDashboard {
             DashboardView(core: store.selectedCore, configID: store.active?.id) {
-                corePager
+                home
             }
         } else {
-            corePager
+            home
         }
+    }
+
+    private var home: some View {
+        corePager
+            .toolbar {
+                tunnelStatusItem
+                tunnelToggleItem
+            }
     }
 }
