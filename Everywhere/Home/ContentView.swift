@@ -33,6 +33,10 @@ struct ContentView: View {
     var body: some View {
         rootView
             .onAppear { AppRouter.shared.attach(openWindow) }
+            .task { await tunnel.checkStartFailure() }
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+                Task { await tunnel.checkStartFailure() }
+            }
             .fileImporter(
                 isPresented: $fileImporting,
                 allowedContentTypes: [.json, .yaml, .text, .data, .item],
